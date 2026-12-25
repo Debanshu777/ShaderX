@@ -2,7 +2,7 @@
   <img src="docs/assets/shaderx-banner.png" width="100%" alt="ShaderX — GPU shader effects for Kotlin and Compose Multiplatform, illustrated by a blue halftone flower" />
 </p>
 
-# ShaderX — shaders for Compose Multiplatform
+# ShaderX — shaders for Jetpack Compose and Compose Multiplatform
 
 Turn images, text, and Compose UI into print textures, moving surfaces, or your own AGSL/SkSL effects. Shared Kotlin API for **Android, iOS, desktop, and WebAssembly**.
 
@@ -37,7 +37,7 @@ Custom materials, animated type, grain and motion—then the tools to make them 
     <td width="50%" valign="top">
       <a href="docs/assets/showcase/ui-ripple-product.gif"><img src="docs/assets/showcase/ui-ripple-product.gif" width="480" alt="A coral hand-wash bottle ripples over a blue water illustration beside an editorial product description" /></a><br />
       <strong>Skincare product preview</strong><br />
-      <a href="https://debanshu777.github.io/ShaderX/effects/#recipe-ripple-product">Ripple</a>
+      <a href="https://debanshu777.github.io/ShaderX/recipes/ripple-product-photo/">Ripple on a product photo</a>
     </td>
     <td width="50%" valign="top">
       <a href="docs/assets/showcase/ui-noise-flow.gif"><img src="docs/assets/showcase/ui-noise-flow.gif" width="480" alt="An emerald focus interface with softly flowing green and amber layers of procedural noise" /></a><br />
@@ -54,7 +54,7 @@ Custom materials, animated type, grain and motion—then the tools to make them 
     <td width="50%" valign="top">
       <a href="docs/assets/showcase/ui-poster.gif"><img src="docs/assets/showcase/ui-poster.gif" width="480" alt="A red-and-blue editorial art print develops halftone dots over an original geometric portrait" /></a><br />
       <strong>Halftone art print</strong><br />
-      <a href="https://debanshu777.github.io/ShaderX/effects/#recipe-poster">Halftone</a>
+      <a href="https://debanshu777.github.io/ShaderX/recipes/halftone/">Halftone poster</a>
     </td>
   </tr>
   <tr>
@@ -94,7 +94,7 @@ Custom materials, animated type, grain and motion—then the tools to make them 
 
 **0.2.0 is available on Maven Central.** [Release notes](https://github.com/Debanshu777/ShaderX/releases/tag/v0.2.0) · [Publication status](https://debanshu777.github.io/ShaderX/#releases-and-development-docs).
 
-Add Maven Central to your repositories, then add ShaderX to `commonMain.dependencies` in your shared module:
+Add ShaderX from Maven Central to your [Jetpack Compose app](https://debanshu777.github.io/ShaderX/getting-started/#jetpack-compose) in `dependencies` or to your [shared module](https://debanshu777.github.io/ShaderX/getting-started/#compose-multiplatform) in `commonMain.dependencies`.
 
 ```kotlin
 implementation("io.github.debanshu777:shaderx:0.2.0")
@@ -142,7 +142,7 @@ dependencyResolutionManagement {
 
 <a id="animate-with-a-retained-clock"></a>
 
-The ordinary modifier animates built-ins with `Modifier.shaderEffect(WaveEffect(amplitude = 5f, frequency = 9f))`.
+The ordinary modifier animates built-ins with `Modifier.shaderEffect(WaveEffect(amplitude = 5f, frequency = 9f))`. See the [wave distortion recipe](https://debanshu777.github.io/ShaderX/recipes/wave-distortion/) for a banner that respects reduced motion and handles Android fallback.
 
 For retained pause/seek/speed control, keep playback outside changing effect values. The host supplies lifecycle and reduced-motion preferences.
 

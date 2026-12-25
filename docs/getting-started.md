@@ -1,27 +1,27 @@
 ---
-title: How to add shaders to Compose Multiplatform
-description: Add GPU shaders to a Compose Multiplatform project with ShaderX. Configure Gradle, apply a shader modifier, and separate background effects from foreground content.
+title: Install ShaderX in Jetpack Compose or Compose Multiplatform
+description: Add ShaderX with Gradle, test native blur and AGSL on Android, or filter a photo in commonMain with a Compose modifier. Includes a version catalog example.
 ---
 
-# How to add shaders to Compose Multiplatform
+# Install ShaderX and apply your first shader { #how-to-add-shaders-to-compose-multiplatform }
 
-To add a GPU shader to your Compose Multiplatform project, add ShaderX to `commonMain`, import `shaderEffect`, and apply `Modifier.shaderEffect(...)` to the composable you want to transform. ShaderX uses Android's AGSL runtime on Android API 33+ and Skia on iOS, desktop, and WebAssembly.
+Start with an existing Compose app. Add [ShaderX 0.2.0](index.md#releases-and-development-docs)
+from Maven Central and apply `Modifier.shaderEffect` to the content you want to
+filter. No application initialization is required.
 
-The steps below start with an existing Compose project and a built-in grayscale effect. You can then implement a [custom AGSL/SkSL shader](custom-effects.md) using the same modifier. For an Android-only Jetpack Compose project, use the Android dependency block below.
-
-This guide installs stable **ShaderX 0.2.0** from Maven Central. See [publication status](index.md#releases-and-development-docs) for artifact verification and release links.
+- [Jetpack Compose on Android](#jetpack-compose) — check the result on a device or emulator without adding image assets.
+- [Compose Multiplatform](#compose-multiplatform) — filter a photo in `commonMain` for Android, iOS, desktop or WebAssembly.
 
 ## Requirements
 
-- An existing Jetpack Compose or Compose Multiplatform app.
-- JDK 21 for repository builds. ShaderX Android artifacts target Java 17 bytecode.
-- Android minSdk 31 and compileSdk 35 or newer. Native blur works on API 31–32; runtime shaders, animation sessions and procedural backgrounds require API 33. See [Android requirements](platforms.md#android-requirements) for transitive dependency and toolchain constraints.
-- Kotlin 2.3.21 and Compose Multiplatform 1.10.3, matching the library build. Other version combinations are not covered by a compatibility guarantee here.
-- A supported [Kotlin target](platforms.md). ShaderX publishes `wasmJs`, not a separate Kotlin/JS artifact.
+- **Android** requires `minSdk` 31+ and `compileSdk` 35+. The AAR contains Java 17 bytecode. Native blur works from API 31. Runtime shaders, animation sessions and procedural backgrounds require API 33+. Check the [Android requirements](platforms.md#android-requirements) for dependency constraints.
+- **Multiplatform** projects need a [supported target](platforms.md). For web apps use Kotlin/Wasm (`wasmJs`). There is no separate Kotlin/JS artifact.
+- **Library builds** use Kotlin 2.3.21 and Compose Multiplatform 1.10.3. Other combinations have no compatibility guarantee here. Use JDK 21 when building this repository.
 
 ## Gradle dependency
 
-In `settings.gradle.kts`, ensure your existing repositories include Maven Central:
+Check that your project's `settings.gradle.kts` includes these repositories. Then
+choose the dependency block for your module.
 
 ```kotlin
 dependencyResolutionManagement {
@@ -32,7 +32,64 @@ dependencyResolutionManagement {
 }
 ```
 
-In the shared module's `build.gradle.kts`:
+### Jetpack Compose on Android { #jetpack-compose }
+
+In `app/build.gradle.kts`, check that `compileSdk` is at least 35 and `minSdk`
+is at least 31. Add the dependency to the app module and sync Gradle.
+
+```kotlin
+dependencies {
+    implementation("io.github.debanshu777:shaderx:0.2.0")
+}
+```
+
+Paste this function into an Android Kotlin file and call `ShaderCheck()` inside
+your activity's existing `setContent { ... }` block.
+
+```kotlin
+import android.os.Build
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import com.debanshu.shaderlab.shaderx.compose.shaderEffect
+import com.debanshu.shaderlab.shaderx.effect.impl.GrayscaleEffect
+import com.debanshu.shaderlab.shaderx.effect.impl.NativeBlurEffect
+
+@Composable
+fun ShaderCheck() {
+    val effect = if (Build.VERSION.SDK_INT >= 33) {
+        GrayscaleEffect()
+    } else {
+        NativeBlurEffect(radius = 8f)
+    }
+    Box(
+        Modifier.size(112.dp)
+            .shaderEffect(effect)
+            .padding(16.dp)
+            .background(Color.Blue, CircleShape),
+    )
+}
+```
+
+Run the app on a device or emulator. On **API 33+**, AGSL turns the blue circle
+gray. On **API 31–32**, the example explicitly selects native blur, so the
+circle stays blue with a soft edge. Replace `effect` in `.shaderEffect(effect)`
+with `null` to see the original sharp blue circle.
+
+Keep `.background` after `.shaderEffect` so the circle is inside the filtered
+layer. If you request an unsupported runtime effect directly, the modifier
+leaves the original content visible and can [report the error](compose.md#handle-rendering-errors).
+It never chooses blur automatically.
+
+### Compose Multiplatform { #compose-multiplatform }
+
+In the shared module's `build.gradle.kts`, add ShaderX to `commonMain` and sync Gradle.
 
 ```kotlin
 kotlin {
@@ -44,15 +101,8 @@ kotlin {
 }
 ```
 
-For an Android-only app, add it to the module's regular `dependencies` block instead:
-
-```kotlin
-dependencies {
-    implementation("io.github.debanshu777:shaderx:0.2.0")
-}
-```
-
-If your shared module includes unsupported targets, put ShaderX in an intermediate source set shared only by the supported targets. No ShaderX application initialization call is required.
+If the module includes unsupported targets, put ShaderX in an intermediate
+source set shared only by the supported targets. Then [apply grayscale to a photo](#apply-a-grayscale-effect).
 
 ### Version catalog
 
@@ -90,7 +140,10 @@ fun GrayscalePhoto(painter: Painter, modifier: Modifier = Modifier) {
 }
 ```
 
-The effect transforms the content drawn by the composable. Make sure that content has a nonzero layout size. Set `intensity = 0.5f` to blend the original colors with grayscale, or pass `null` as the effect to disable it.
+Use a color photo and give the image a nonzero layout size. You should see a
+black-and-white image on iOS, desktop, Wasm and Android API 33+. On Android
+API 31–32 the original colors remain visible. Set `intensity = 0.5f` to blend
+the original colors with grayscale, or pass `null` as the effect to disable it.
 
 For animated built-ins, the same modifier owns and closes its animation session. For example, replace `GrayscaleEffect(...)` with `WaveEffect(amplitude = 16f, frequency = 9f)` from the same package. Pass the effect directly; use a [scoped factory](compose.md#scope-the-shader-cache) when a screen should release its compiled cache on disposal.
 
