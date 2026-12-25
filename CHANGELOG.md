@@ -2,6 +2,14 @@
 
 Published artifacts: [Maven Central](https://central.sonatype.com/artifact/io.github.debanshu777/shaderx). Tagged release notes: [GitHub Releases](https://github.com/Debanshu777/ShaderX/releases).
 
+## Unreleased — 0.3
+
+### Added
+
+- `Modifier.auroraBackground()` draws moving bands of light behind Compose content, with three
+  palette colors, optional controlled playback and a static gradient or caller-supplied brush
+  on unsupported devices. Try the membership card in Sampler’s Animation tab.
+
 ## 0.2.0 — 2026-11-20
 
 ### Added

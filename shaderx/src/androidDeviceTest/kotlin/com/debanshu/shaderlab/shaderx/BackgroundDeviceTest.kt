@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.debanshu.shaderlab.shaderx.authoring.*
+import com.debanshu.shaderlab.shaderx.compose.AuroraBackground
 import com.debanshu.shaderlab.shaderx.factory.*
 import com.debanshu.shaderlab.shaderx.uniform.ColorUniform
 import com.debanshu.shaderlab.shaderx.uniform.FloatUniform
@@ -23,6 +24,24 @@ import kotlin.test.*
 
 /** Actual source-free ShaderX snapshot drawing on HWUI. This does not test Compose lifecycle. */
 class BackgroundDeviceTest {
+    @Test
+    fun auroraRendersWithCustomColorsBehindUnchangedForegroundOnHwui() {
+        val background = AuroraBackground.declaration
+        val red = androidx.compose.ui.graphics.Color.Red
+        val values = AuroraBackground.values(red, red, red)
+        ShaderFactory.create().use { factory ->
+            createBackgroundSnapshot(factory, background, values, 32f, 32f, 3f, null).getOrThrow().use { snapshot ->
+                PixelTarget(32, 32).use { target ->
+                    val pixel = target.pixel(snapshot)
+                    assertEquals(255, Color.alpha(pixel))
+                    assertTrue(Color.red(pixel) > Color.green(pixel) + 64)
+                    assertTrue(Color.red(pixel) > Color.blue(pixel) + 64)
+                    assertEquals(Color.GREEN, target.pixel(snapshot, foreground = true))
+                }
+            }
+        }
+    }
+
     @Test
     fun sourceFreeSnapshotsGenerateAlphaBehindUnchangedForegroundAndRemainIndependent() {
         ShaderFactory.create(1).use { factory ->

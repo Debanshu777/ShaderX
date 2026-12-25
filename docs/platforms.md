@@ -158,6 +158,11 @@ with independently owned native state per modifier. Android requires API 33+. Th
 Android's unsupported offline ImageProcessor route and do not capture a backdrop. The same
 explicit color-managed image-binding requirements apply as for custom effects.
 
+[Aurora (unreleased for 0.3)](compose.md#aurora-background) uses this same route. Android
+API 31–32 displays a palette gradient or the supplied brush. On API 33+, each animated
+snapshot can compile a fresh `RuntimeShader`. Skia reuses compiled source across snapshots.
+Profile the actual card size and device before choosing how many backgrounds to animate.
+
 Compose 1.10.3's resolved desktop, Wasm and UIKit graphics sources still alias their shader type
 to Skiko's shader. That is an implementation detail: no ShaderX public contract exposes a raw
 Skia/native wrapper. The audit uses the resolved versioned sources, not a dependency upgrade or

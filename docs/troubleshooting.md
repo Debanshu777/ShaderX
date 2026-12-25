@@ -31,11 +31,19 @@ The contributor checkout also requires the Android compile SDK specified in `gra
 
 ## No visible effect
 
-- Confirm the composable draws content and has a nonzero size.
+- Confirm the composable has a nonzero size. Content filters also require visible input pixels.
 - Attach an `onError` callback; inspect shader compilation errors.
 - Confirm the effect's intensity is not zero and the effect itself is not `null`.
 - For custom source, match uniform names/types and use pixel coordinates.
 - If you supply `knownSize`, keep it aligned with the actual size in pixels.
+
+### Aurora shows a still gradient
+
+[Aurora (unreleased for 0.3)](compose.md#aurora-background) draws its fallback before the
+first shader snapshot and on errors. Check `onError` for a renderer failure, including Android
+API 31–32. If you supplied a clock, call `playback.seekTo(6.0)` from a different position.
+A changing sky means rendering works. Check the playback owner’s visibility and reduced-motion
+inputs, `isPlaying` and `speed`. A standalone `ShaderPlayback()` needs a driver to advance.
 
 ## A support query succeeds but rendering fails
 

@@ -26,38 +26,61 @@ import kotlin.math.floor
 /** The clock stays independent when strength or playback speed changes. */
 @Composable
 internal fun AnimationTab(playback: ShaderPlayback) {
+    var aurora by rememberSaveable { mutableStateOf(false) }
+    var sunset by rememberSaveable { mutableStateOf(false) }
     var strength by rememberSaveable { mutableFloatStateOf(24f) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var error by remember(aurora) { mutableStateOf<String?>(null) }
     val factory = rememberShaderFactory()
     var scrubWindow by remember { mutableStateOf<Double?>(null) }
     val seekWindow = scrubWindow ?: floor(playback.positionSeconds / 10.0) * 10.0
     val wave = remember(strength) { WaveEffect(amplitude = strength, frequency = 9f) }
 
     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("Make it wobble", style = MaterialTheme.typography.headlineMedium)
-        Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(24.dp))) {
-            Image(
-                painterResource(Res.drawable.sample_nature), "Flower field with animated wave distortion",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize().controlledShaderEffect(
-                    wave, playback, factory = factory, onError = { error = it.message },
-                ),
-            )
-            Text(
-                "WAVE / FLOW",
-                modifier = Modifier.align(Alignment.TopEnd).padding(14.dp)
-                    .background(Color(0xCC17291F), RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
-                style = MaterialTheme.typography.labelMedium, color = Color.White,
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            FilterChip(selected = !aurora, onClick = { aurora = false }, label = { Text("Wave") })
+            FilterChip(selected = aurora, onClick = { aurora = true }, label = { Text("Aurora") })
+        }
+        if (aurora) {
+            AuroraCard(playback, sunset, factory, onError = { error = it.message })
+        } else {
+            Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(24.dp))) {
+                Image(
+                    painterResource(Res.drawable.sample_nature), "Flower field with animated wave distortion",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize().controlledShaderEffect(
+                        wave, playback, factory = factory, onError = { error = it.message },
+                    ),
+                )
+                Text(
+                    "WAVE / FLOW",
+                    modifier = Modifier.align(Alignment.TopEnd).padding(14.dp)
+                        .background(Color(0xCC17291F), RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp),
+                    style = MaterialTheme.typography.labelMedium, color = Color.White,
+                )
+            }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Button(onClick = { playback.isPlaying = !playback.isPlaying }) {
                 Text(if (playback.isPlaying) "Pause" else "Play")
             }
-            OutlinedButton(onClick = { playback.isPlaying = false; playback.seekTo(0.0); playback.speed = 1.0; strength = 24f; scrubWindow = null }) { Text("Reset") }
+            OutlinedButton(onClick = {
+                playback.isPlaying = false
+                playback.seekTo(0.0)
+                playback.speed = 1.0
+                strength = 24f
+                sunset = false
+                scrubWindow = null
+            }) { Text("Reset") }
             Text("${(playback.positionSeconds * 10).roundToInt() / 10.0} s", style = MaterialTheme.typography.titleMedium)
         }
-        SamplerSlider("Strength · ${strength.roundToInt()} px", strength, { strength = it }, 0f..50f)
+        if (aurora) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FilterChip(selected = !sunset, onClick = { sunset = false }, label = { Text("Polar night") })
+                FilterChip(selected = sunset, onClick = { sunset = true }, label = { Text("Afterglow") })
+            }
+        } else {
+            SamplerSlider("Strength · ${strength.roundToInt()} px", strength, { strength = it }, 0f..50f)
+        }
         SamplerSlider("Speed · ${(playback.speed * 10).roundToInt() / 10.0}×", playback.speed.toFloat(), { playback.speed = it.toDouble() }, 0f..3f)
         SamplerSlider("Seek · ${seekWindow.toInt()}–${seekWindow.toInt() + 10} seconds", (playback.positionSeconds - seekWindow).toFloat().coerceIn(0f, 10f), {
             // Freeze the range until the pointer is released, including at the right endpoint.
@@ -69,11 +92,11 @@ internal fun AnimationTab(playback: ShaderPlayback) {
             onValueChangeFinished = { scrubWindow = null })
         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         Details(title = "How it works") {
-            Text("The app owns one clock. Seeking pauses it; strength and speed edits keep its current position. Hidden tabs stop automatic progression.")
+            Text("Wave and Aurora share one clock. Seeking pauses it. Changing speed, strength or colors keeps the current position. Hidden tabs pause automatically.")
             Text(
                 "val playback = rememberShaderPlayback(active = active)\n" +
-                    "val wave = WaveEffect(amplitude = strength)\n" +
-                    "Modifier.controlledShaderEffect(wave, playback)\n" +
+                    (if (aurora) "Modifier.auroraBackground(playback = playback)\n"
+                    else "val wave = WaveEffect(amplitude = strength)\nModifier.controlledShaderEffect(wave, playback)\n") +
                     "playback.isPlaying = false\nplayback.seekTo(2.5)",
                 style = MaterialTheme.typography.bodySmall,
             )

@@ -1,11 +1,21 @@
 package com.debanshu.shaderlab.shaderx
 
 import com.debanshu.shaderlab.shaderx.authoring.*
+import com.debanshu.shaderlab.shaderx.compose.AuroraBackground
 import com.debanshu.shaderlab.shaderx.factory.*
 import com.debanshu.shaderlab.shaderx.effect.impl.WaveEffect
 import kotlin.test.*
 
 class BackgroundContractTest {
+    @Test
+    fun auroraRejectsUnspecifiedColorsInEachPaletteSlot() {
+        val color = androidx.compose.ui.graphics.Color.White
+        val missing = androidx.compose.ui.graphics.Color.Unspecified
+        assertFailsWith<IllegalArgumentException> { AuroraBackground.values(missing, color, color) }
+        assertFailsWith<IllegalArgumentException> { AuroraBackground.values(color, missing, color) }
+        assertFailsWith<IllegalArgumentException> { AuroraBackground.values(color, color, missing) }
+    }
+
     @Test fun declarationsRejectContentWithoutChangingExistingProgramConstructor() {
         val definition = ShaderDefinition("free", program = ShaderProgram("// content is not sampled\nhalf4 main(float2 p) { return half4(0); }"))
         assertSame(definition, definition.proceduralBackground().definition)
