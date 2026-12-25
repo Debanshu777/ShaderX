@@ -172,11 +172,15 @@ Optional controls use `playback.isPlaying = false`, `playback.seekTo(2.5)`, and 
 
 **Effects and custom authoring**
 
-| Family | Effects |
+| Family | 19 built-in content effects |
 | --- | --- |
 | Color and image | Grayscale, sepia, gradient, vignette, pixelation, chromatic aberration, invert, native blur |
 | Motion and audio | Wave, animated gradient, plasma, ripple, vortex, audio visualizer/distortion |
 | Color and print collection | Color adjustment/matrix, ordered dither, halftone |
+
+**Aurora background · unreleased for 0.3**
+
+Use `Modifier.auroraBackground()` for moving light behind text and controls. The [Compose recipe](https://debanshu777.github.io/ShaderX/compose/#aurora-background) covers colors, reduced motion and the static gradient fallback. Try it in this checkout under **Sampler → Animation → Aurora**.
 
 ShaderX provides editable custom definitions, controlled playback, procedural backgrounds, explicit data/child inputs, ordered Skia chains, support/fallback reports, and bounded Skia PNG export. [Platform limits](https://debanshu777.github.io/ShaderX/platforms/) · [Upgrade guide](https://debanshu777.github.io/ShaderX/migration/) · [Release history](CHANGELOG.md).
 
@@ -190,7 +194,7 @@ Prefer running locally? [Download the source ZIP](https://github.com/Debanshu777
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/assets/demos/sampler.gif"><img src="docs/assets/demos/sampler.gif" width="480" alt="Current ShaderX Sampler browser app demonstrating Basic, Custom, Animation and Chain tabs, live wave playback and effect reordering" /></a><br />
+      <a href="docs/assets/demos/sampler.gif"><img src="docs/assets/demos/sampler.gif" width="480" alt="ShaderX Sampler browser app demonstrating Basic, Custom, Animation and Chain tabs, live wave playback and effect reordering" /></a><br />
       <strong>ShaderX Sampler</strong><br />
       <a href="https://debanshu777.github.io/ShaderX/sampler/">Four playable examples</a>
     </td>
@@ -230,6 +234,8 @@ Prefer running locally? [Download the source ZIP](https://github.com/Debanshu777
 
 [Custom shaders](https://debanshu777.github.io/ShaderX/custom-effects/) · [Compose and animation](https://debanshu777.github.io/ShaderX/compose/) · [Image processing](https://debanshu777.github.io/ShaderX/image-processing/) · [Coil and Haze](https://debanshu777.github.io/ShaderX/ecosystem/) · [Troubleshooting](https://debanshu777.github.io/ShaderX/troubleshooting/)
 
-Contribute through [CONTRIBUTING.md](CONTRIBUTING.md) and the [setup and validation guide](https://debanshu777.github.io/ShaderX/contributing/). Every code change updates this README and affected guides. Release checks keep the build version, install snippets and changelog aligned; compatibility tests retain published modifier callbacks and Wave copy/destructuring. CI smoke-tests the installed sandboxed Chrome on both OSes and bounds macOS native-build concurrency. [Gallery recipes and capture provenance](https://debanshu777.github.io/ShaderX/effects/#applied-ui-recipes) record effect boundaries and validation limits. [Release plan](docs/release-plan.md) · [Changelog](CHANGELOG.md) · [Publishing and release workflow](https://debanshu777.github.io/ShaderX/maintaining/).
+Contribute through [CONTRIBUTING.md](CONTRIBUTING.md) and the [setup and validation guide](https://debanshu777.github.io/ShaderX/contributing/). Every code change updates this README and affected guides. [Background tests](https://debanshu777.github.io/ShaderX/contributing/#procedural-background-validation) cover pixels, playback and fallback.
+
+Release checks keep the build version, install snippets and changelog aligned. Compatibility tests retain published modifier callbacks and Wave copy/destructuring. CI smoke-tests the installed sandboxed Chrome on both OSes and bounds macOS native-build concurrency. [Gallery recipes and capture provenance](https://debanshu777.github.io/ShaderX/effects/#applied-ui-recipes) record effect boundaries and validation limits. [Release plan](docs/release-plan.md) · [Changelog](CHANGELOG.md) · [Publishing and release workflow](https://debanshu777.github.io/ShaderX/maintaining/).
 
 [Apache License 2.0](LICENSE).

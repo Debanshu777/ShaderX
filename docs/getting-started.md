@@ -140,6 +140,10 @@ This recipe filters an existing content layer. For source-free pixel generation,
 
 Give the outer container a size through its modifier or foreground content. The white background supplies opaque pixels for `GradientEffect` to tint; an empty transparent layer has no visible pixels to transform. Keep `.shaderEffect(...)` before `.background(...)` so the background is drawn inside the affected layer. For an ordinary static gradient, Compose's built-in `Brush` is sufficient; use a shader when its pixel calculations or distortion are needed.
 
+**Aurora is unreleased for 0.3.** In a [local build](contributing.md#try-the-library-in-another-project),
+use [`Modifier.auroraBackground()`](compose.md#aurora-background) for moving light behind
+an onboarding screen or card. The 0.2.0 dependency above lets you author your own backgrounds with `shaderBackground`.
+
 ## Next steps
 
 Choose another effect in the [catalog](effects.md), learn about [animation and error handling](compose.md), or run the [ShaderLab gallery](samples.md#shaderlab). Check [operation-specific capabilities](platforms.md#operation-queries-in-development) and choose an [explicit static fallback](compose.md#choose-an-explicit-static-fallback).

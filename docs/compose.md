@@ -274,6 +274,59 @@ The helper closes the factory automatically. Do not close the process-wide defau
 
 By default, shader dimensions come from `onSizeChanged`, so the initial render may precede the effect. If the content size is already known, pass `knownSize = IntSize(widthPx, heightPx)`. These are **pixels**, not dp; update the supplied size when the content changes. The modifier still creates the render effect asynchronously after composition, so this is not a guarantee of a shader on the first displayed frame.
 
+## Aurora · unreleased for 0.3 { #aurora-background }
+
+In the development checkout, apply `Modifier.auroraBackground()` to any sized box,
+even an empty one. Aurora supplies the shader and bindings.
+For a card, clip the corners first and put the label inside the box. The light moves behind
+the label and leaves its glyphs sharp.
+
+```kotlin
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+import com.debanshu.shaderlab.shaderx.compose.auroraBackground
+import com.debanshu.shaderlab.shaderx.compose.rememberShaderPlayback
+
+@Composable
+fun WelcomeCard(active: Boolean, reducedMotion: Boolean) {
+    val playback = rememberShaderPlayback(
+        initialSpeed = 0.5,
+        active = active,
+        reducedMotion = reducedMotion,
+    )
+    Box(
+        Modifier.fillMaxWidth().height(180.dp)
+            .clip(RoundedCornerShape(24.dp))
+            .auroraBackground(glowColor = Color(0xFF78E9FF), playback = playback)
+            .padding(24.dp),
+    ) {
+        BasicText("Welcome back", style = TextStyle(color = Color.White))
+    }
+}
+```
+
+Omit `playback` to start animation once the first shader snapshot succeeds. Pass a
+[remembered clock](#controlled-playback-in-development) to supply your app’s visibility
+and reduced-motion preferences. Either `active = false` or `reducedMotion = true` holds the
+current position. You can still call `playback.seekTo(2.5)` or change the
+[palette](effects.md#aurora-background) while paused. Resizing the card keeps the same clock.
+
+Aurora uses [AGSL on Android API 33+ and Skia on other targets](platforms.md#procedural-background-adapters-in-development).
+By default, Aurora paints a static gradient from your palette until the first frame is ready
+and whenever rendering fails, including on Android API 31–32. Pass a Compose `Brush` as
+`fallback` to replace the gradient. Use `onError` for diagnostics.
+For your own shader source, follow the `ShaderDefinition` example below.
+
 ## Procedural backgrounds { #procedural-backgrounds-in-development }
 
 A procedural background generates its own pixels behind a

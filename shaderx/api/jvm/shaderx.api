@@ -172,6 +172,10 @@ public final class com/debanshu/shaderlab/shaderx/authoring/ShaderProgram {
 	public final fun getSource ()Ljava/lang/String;
 }
 
+public final class com/debanshu/shaderlab/shaderx/compose/AuroraBackgroundKt {
+	public static final fun auroraBackground-9iESs34 (Landroidx/compose/ui/Modifier;JJJLcom/debanshu/shaderlab/shaderx/playback/ShaderPlayback;Landroidx/compose/ui/graphics/Brush;Lcom/debanshu/shaderlab/shaderx/factory/ShaderFactory;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/debanshu/shaderlab/shaderx/compose/ControlledShaderModifierKt {
 	public static final fun controlledShaderEffect-COfb3RY (Landroidx/compose/ui/Modifier;Lcom/debanshu/shaderlab/shaderx/effect/AnimatedShaderEffect;Lcom/debanshu/shaderlab/shaderx/playback/ShaderPlayback;JLcom/debanshu/shaderlab/shaderx/factory/ShaderFactory;Landroidx/compose/ui/unit/IntSize;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
 	public static final fun controlledShaderEffect-COfb3RY (Landroidx/compose/ui/Modifier;Lcom/debanshu/shaderlab/shaderx/effect/CompositeEffect;Lcom/debanshu/shaderlab/shaderx/playback/ShaderPlayback;JLcom/debanshu/shaderlab/shaderx/factory/ShaderFactory;Landroidx/compose/ui/unit/IntSize;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;

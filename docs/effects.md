@@ -5,7 +5,7 @@ description: Explore ShaderX color, image, motion, audio, and print effects with
 
 # Built-in shader effects
 
-This catalog documents **ShaderX 0.2.0** and its **19 built-in effects**. The release adds
+This catalog documents **ShaderX 0.2.0** and its **19 built-in content effects**. The release adds
 [color adjustment, color matrix, ordered dither and halftone](#editable-color-and-artistic-collection-in-development),
 alongside editable schemas, custom definitions and ordered pipelines. See the
 [changelog](https://github.com/Debanshu777/ShaderX/blob/main/CHANGELOG.md) for version history
@@ -44,9 +44,33 @@ For automatic session-based animation, apply `Modifier.shaderEffect(WaveEffect(.
 
 Each supports `animate` and `time`. Audio effects need spectrum data supplied by your app; they do not capture audio themselves. See [live textures](compose.md#live-textures-and-audio-in-development) and the [ShaderLab sample](samples.md#shaderlab).
 
+## Aurora · unreleased for 0.3 { #aurora-background }
+
+![Polaris membership card with mint and violet curtains behind crisp white lettering](assets/effects/aurora.png)
+
+The [Sampler card](samples.md#shaderx-sampler) at zero seconds, rendered by
+`AuroraCardTest` with Compose and Skia on the JVM.
+
+Apply [`Modifier.auroraBackground()`](compose.md#aurora-background) to a sized container.
+Aurora generates light behind the foreground without an image or shader code.
+It is separate from the 19 content filters in `ShaderX.builtInEffects()`.
+
+| Color | Default (sRGB) | Role |
+| --- | --- | --- |
+| `baseColor` | `#080D26` | Night sky |
+| `glowColor` | `#51F6CF` | Mint glow |
+| `accentColor` | `#9270FF` | Violet veil |
+
+Aurora binds each shader color as sRGB with eight bits per channel, including alpha.
+Use `Color.Transparent` for transparency. Passing `Color.Unspecified` throws
+`IllegalArgumentException`.
+
+For a different pace, pass [controlled playback](compose.md#aurora-background) and set
+`playback.speed` to a finite, nonnegative multiplier. The default is `1.0`. Zero holds the current frame.
+
 ## Discover and edit parameters
 
-`ShaderX.builtInEffects()` returns the effects shipped with the version you are using:
+`ShaderX.builtInEffects()` returns the content filters shipped with the version you are using:
 
 ```kotlin
 import com.debanshu.shaderlab.shaderx.ShaderX

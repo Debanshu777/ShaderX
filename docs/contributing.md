@@ -76,6 +76,12 @@ Release numbering and branch guards have Python regression tests alongside the d
 
 ## Add an effect
 
+The checklist below covers content filters. For a source-free background such as
+[Aurora (unreleased for 0.3)](effects.md#aurora-background), omit the reserved `content` input,
+declare a `ShaderDefinition` with `proceduralBackground()` and reuse `Modifier.shaderBackground`.
+Keep backgrounds out of `ShaderX.builtInEffects()` and follow the
+[background validation checklist](#procedural-background-validation).
+
 1. Add the implementation in `shaderx/src/commonMain/kotlin/com/debanshu/shaderlab/shaderx/effect/impl` with a unique ID and KDoc.
 2. Inside the library, use `AbstractRuntimeShaderEffect` or `AbstractAnimatedShaderEffect` and the internal typed parameter handlers. External app effects use the [public interface](custom-effects.md) instead.
 3. Keep effect instances immutable. For animated effects, exclude time and live textures from structural equality; include configuration parameters.
@@ -347,7 +353,7 @@ The site publishes automatically only after a PR merges into `main` and its docu
 
 ### Sampler validation
 
-The [visual sampler](samples.md#shaderx-sampler) keeps public SDK calls in four small tab files.
+The [visual sampler](samples.md#shaderx-sampler) demonstrates public SDK calls across four tabs.
 Its shell retains primitive tab state and owns the animation clock; image/slider presentation
 helpers do not hide a registry or authoring framework. Check actual original/first/final stage
 pixels as well as controls, tab persistence and paused/off-tab playback.
@@ -356,6 +362,10 @@ pixels as well as controls, tab persistence and paused/off-tab playback.
 ./gradlew :samples:Sampler:composeApp:jvmTest :samples:Sampler:composeApp:wasmJsBrowserTest --no-parallel
 ./gradlew :samples:Sampler:androidApp:assembleDebug :samples:Sampler:composeApp:compileKotlinIosSimulatorArm64 :samples:Sampler:composeApp:wasmJsBrowserDistribution --no-parallel
 ```
+
+For Aurora (unreleased for 0.3), the Sampler JVM test `AuroraCardTest` renders the actual
+membership card at 0 and 6 seconds and switches palettes at the same position. Inspect its
+PNGs in `samples/Sampler/composeApp/build/reports/aurora/` for clipping, text and motion.
 
 CI runs sampler JVM/Chrome pixel tests and Android builds on Linux, and compiles Apple source
 entrypoints on macOS. Custom tests use the screen's actual definition; chain tests render both
@@ -408,6 +418,12 @@ Source-order regressions verify that source is captured once before its provider
 `PortableCompositionExperimentTest` is shared through `skiaTest` by JVM, Wasm and iOS simulator tests. It compares ordered filters against explicit sequential raster references, retains native filters after temporary wrappers close and active builders after cache closure, and exercises whole-child failure and independent values. `PipelinePlaybackTest` checks actual Compose pixels, shared time, live revisions while paused and transactional replacements, positive→zero→positive Compose target sizes and phase continuity. Sample regressions preserve custom GPU Booleans named `animate` while suppressing only explicitly mapped built-in playback flags. Android device checks exercise HWUI separately. Generated pipeline Kotlin is compiled in the separate consumer after the sample producer runs. Keep raster/simulator and physical GPU evidence distinct, and do not infer ImageProcessor chain support or memory stabilization. See the [pipeline validation record](https://github.com/Debanshu777/ShaderX/blob/main/validation/evidence/sx05-portable-composition.json) for exact results and remaining gates.
 
 ### Procedural background validation
+
+For Aurora (unreleased for 0.3), `AuroraComposeTest` checks that the default clock starts and
+stops, a host clock can seek under reduced motion, and palette, size and factory changes update
+the rendered card. It also checks foreground pixels over the shader and a fallback brush.
+`BackgroundContractTest` covers unspecified colors. `BackgroundRasterTest` checks the Skia
+palette, alpha and time bindings. Run `BackgroundDeviceTest` separately on API 33+ for HWUI.
 
 Keep content filtering, source-free generation and captured-backdrop sampling separate in tests
 and capability reports. Background pixels must be checked in an empty sized Box and behind

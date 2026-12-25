@@ -44,17 +44,22 @@ It consumes the local `:shaderx` project. Use the same checkout when following i
 | Animation | Play/pause, seek, change wave strength and speed without restarting time | `AnimationTab.kt` |
 | Chain | Follow original → first stage → final; swap order and tune grayscale/gradient amounts | `ChainTab.kt` |
 
+**Aurora · unreleased for 0.3.** In this checkout, open **Animation → Aurora** to see a
+membership card with a [procedural background](compose.md#aurora-background). Press **Play**,
+then seek to pause. Switch between **Polar night** and **Afterglow** at the same position.
+The card’s label and compass stay sharp. Wave and Aurora share one clock.
+See `AuroraCard.kt` for the two palettes and the foreground layout.
+
 The Chain cards are actual ShaderX renders of the same bundled image, with a single effect in
 the middle and the ordered composite in the final card. All tabs retain their chosen values
 when switching. Animation's app-owned clock stops advancing off-tab and while the host is
 inactive; returning resumes without catching up hidden time. Reset restores that tab's controls.
 Explanations and shader/source snippets are optional details below the visual controls.
 
-![Current ShaderX Sampler walkthrough: Basic, Custom, Animation and Chain](assets/demos/sampler.gif)
+![ShaderX Sampler walkthrough: Basic, Custom, Animation and Chain](assets/demos/sampler.gif)
 
-This new browser recording demonstrates grayscale adjustment, warm/cool tint, live wave playback
-and chain reordering in the current checkout. It uses the real app, not the disposable README UI
-studies. See [recording provenance](#current-readme-recordings) for capture dimensions and timing.
+The recording predates Aurora and demonstrates grayscale adjustment, warm/cool tint, live
+wave playback and chain reordering in the real app. See [recording provenance](#current-readme-recordings) for capture dimensions and timing.
 
 
 ```shell
@@ -77,14 +82,13 @@ The advanced [ShaderLab playground](playground/), camera and carousel remain sep
 
 ### Capture the sampler
 
-The walkthrough above is a fresh capture of the current four-tab sampler. Use these flows
-when refreshing it; the camera/carousel footage is separate from the new app recordings.
+Use these flows when refreshing the four-tab walkthrough. Capture camera and carousel footage separately.
 
 1. Serve the combined site using [local preview](contributing.md#preview-and-check-documentation).
    Open `/sampler/` on desktop and at 390×844. Wait for graphics startup.
 2. **Basic:** compare original/result, move amount from 0 to 1, then Reset.
 3. **Custom:** choose Warm, then Cool; adjust tint strength/temperature and open the shader details.
-4. **Animation:** Play, Pause, seek to 5 s, change speed/strength, switch tabs and return, then Reset.
+4. **Animation:** Play, Pause, seek to 5 s, change speed/strength, switch tabs and return, then Reset. Check Aurora’s palette switch at a paused time.
 5. **Chain:** capture all three stages, Swap order, adjust both amounts and gradient palette, then Reset.
 
 Keep actual errors visible and record the browser/device. A mobile viewport inspection proves
@@ -92,10 +96,9 @@ responsive layout, not physical Android/iOS GPU behavior.
 
 ## Current README recordings
 
-The 20 November 2026 refresh replaces the README's old ShaderLab footage and adds the current
-four-tab Sampler. Both production browser distributions were built from this checkout with
-JDK 21 before capture. Interaction and pixels came from the running apps in the macOS in-app
-browser; no UI was reconstructed or composited over the recording.
+The 20 November 2026 refresh replaced the README's old ShaderLab footage and added the
+four-tab Sampler. Both production browser distributions were built with JDK 21 before capture.
+Interactions and pixels came directly from the running apps in the macOS in-app browser.
 
 | Recording | Native viewport | GIF frames / duration | Demonstrated flow |
 | --- | --- | --- | --- |

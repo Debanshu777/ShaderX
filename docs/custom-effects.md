@@ -390,7 +390,10 @@ The companion article, [Building GPU Shader Effects for Compose Multiplatform: F
 
 External effects can implement `AnimatedShaderEffect`, including `time`, `isAnimating`, `withTime`, and `buildFrameUniforms`. Use configuration-only `equals` and `hashCode`; including time or changing textures tears down session identity. The [animated effect interface](https://github.com/Debanshu777/ShaderX/blob/main/shaderx/src/commonMain/kotlin/com/debanshu/shaderlab/shaderx/effect/AnimatedShaderEffect.kt) defines the contract.
 
-When contributing an effect directly to ShaderX, you can use its internal handler helpers through the abstract base classes. Follow the [contributor checklist](contributing.md#add-an-effect) and register the new built-in effect in `ShaderX.builtInEffects()`.
+Inside ShaderX, the abstract base classes provide internal parameter handlers for content
+filters. Register these filters in `ShaderX.builtInEffects()`. The
+[contributor checklist](contributing.md#add-an-effect) covers the separate path for
+source-free backgrounds such as [Aurora (unreleased for 0.3)](compose.md#aurora-background).
 
 
 ## Color uniform audit

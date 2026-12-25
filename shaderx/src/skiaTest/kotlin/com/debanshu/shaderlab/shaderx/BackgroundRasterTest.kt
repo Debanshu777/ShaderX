@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.debanshu.shaderlab.shaderx.authoring.*
+import com.debanshu.shaderlab.shaderx.compose.AuroraBackground
 import com.debanshu.shaderlab.shaderx.factory.*
 import com.debanshu.shaderlab.shaderx.result.ShaderResult
 import com.debanshu.shaderlab.shaderx.uniform.ColorUniform
@@ -22,6 +23,32 @@ import kotlin.test.*
 
 /** Same source-free Compose brush route on JVM, browser Wasm and iOS simulator raster. */
 class BackgroundRasterTest {
+    @Test
+    fun auroraBindsThreeColorChannelsAlphaAndTimeOnTheSameCompiledProgram() {
+        val background = AuroraBackground.declaration
+        ShaderFactory.create().use { factory ->
+            fun pixels(values: ParameterValues, time: Float = 0f): IntArray =
+                createBackgroundSnapshot(factory, background, values, 32f, 32f, time, null)
+                    .getOrThrow().use { render(it) }
+
+            val defaults = background.definition.schema.defaults()
+            val initial = pixels(defaults)
+            assertTrue(initial.all { Color.getA(it) == 255 })
+            assertTrue(initial.toSet().size > 32)
+            val later = pixels(defaults, 6f)
+            assertTrue(initial.indices.count { initial[it] != later[it] } > initial.size / 8)
+
+            val rgb = pixels(AuroraBackground.values(ComposeColor.Red, ComposeColor.Green, ComposeColor.Blue))
+            assertTrue(rgb.any { Color.getR(it) > 64 }, "Base color should contribute red")
+            assertTrue(rgb.any { Color.getG(it) > 16 }, "Glow should contribute green")
+            assertTrue(rgb.any { Color.getB(it) > 16 }, "Accent should contribute blue")
+            val clear = ComposeColor.Red.copy(alpha = 0f)
+            assertTrue(pixels(AuroraBackground.values(clear, clear, clear)).all { it == Color.TRANSPARENT })
+            assertContentEquals(initial, pixels(defaults))
+            assertEquals(1, factory.cacheSize)
+        }
+    }
+
     @Test
     fun independentNativeSnapshotsSurviveCacheEvictionAndHavePremultipliedAlpha() {
         ShaderFactory.create(1).use { factory ->
