@@ -50,6 +50,10 @@ nav:
       - Installation: getting-started.md
       - Platform support: platforms.md
       - Effect catalog: effects.md
+  - Effect recipes:
+      - Wave distortion: recipes/wave-distortion.md
+      - Ripple on a product photo: recipes/ripple-product-photo.md
+      - Halftone poster: recipes/halftone.md
   - Guides:
       - Compose integration: compose.md
       - Images and backdrops: ecosystem.md

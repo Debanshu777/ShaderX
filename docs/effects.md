@@ -25,7 +25,7 @@ Import effects from `com.debanshu.shaderlab.shaderx.effect.impl`. Pass an effect
 | Chromatic aberration | `ChromaticAberrationEffect(offset = 5f)` | `offset`: 0–20 pixels; separate color channels |
 | Invert | `InvertEffect()` | Invert RGB while preserving alpha |
 | Native blur | `NativeBlurEffect(radius = 10f)` | `radius`: 0–50 pixels; platform blur |
-| Wave | `WaveEffect(amplitude = 10f, frequency = 5f)` | `amplitude`: 0–50 pixels; `frequency`: 1–20; `animate` and `time` |
+| [Wave distortion](recipes/wave-distortion.md) | `WaveEffect(amplitude = 10f, frequency = 5f)` | `amplitude`: 0–50 pixels; `frequency`: 1–20; `animate` and `time` |
 
 These are the declared parameter ranges used by ShaderX's parameter API. Constructors and `copy` calls do not uniformly clamp values; keep directly supplied values in range. Legacy `withParameter` and `withTypedParameter` clamp numeric ranges, but retain their historical coercion, unknown-ID, and non-finite behavior. Use the additive strict snapshots below when those inputs must be rejected.
 
@@ -37,7 +37,7 @@ For automatic session-based animation, apply `Modifier.shaderEffect(WaveEffect(.
 | --- | --- | --- |
 | Animated gradient | `AnimatedGradientEffect(speed = 1f)` | Rotating gradient with `startColor` and `endColor` |
 | Plasma | `PlasmaEffect(scale = 4f, speed = 1f, colorIntensity = 1f)` | Animated plasma colors |
-| Ripple | `RippleEffect(frequency = 10f, speed = 1.5f, amplitude = 0.02f)` | Concentric distortion with configurable `decay` |
+| [Ripple](recipes/ripple-product-photo.md) | `RippleEffect(frequency = 10f, speed = 1.5f, amplitude = 0.02f)` | Concentric distortion with configurable `decay` |
 | Vortex | `VortexEffect(strength = 1f, radius = 0.5f, speed = 1f)` | Centered spiral distortion |
 | Audio visualizer | `AudioVisualizerEffect(fftSize = 64f, barColorIntensity = 1f)` | Spectrum bars from an FFT texture |
 | Audio distortion | `AudioDistortionEffect(fftSize = 64f, intensity = 1f)` | Content displacement from an FFT texture |
@@ -162,7 +162,7 @@ export. No registry or compiler plugin is needed to apply an effect.
 | `EffectCollection.colorAdjustment` | `color_adjustment` | `brightness` −1…1, default 0; `contrast` 0…2, default 1; `saturation` 0…2, default 1 |
 | `EffectCollection.colorMatrix` | `color_matrix` | Twenty `m00`…`m34` coefficients −8…8, identity by default; column 4 is normalized bias |
 | `EffectCollection.orderedDither` | `ordered_dither` | `amount` 0…1, default 0; `cellSize` 1…64 px, default 1; `levels` 2…8, default 4; 4×4 Bayer threshold |
-| `EffectCollection.halftone` | `halftone` | `amount` 0…1, default 0; `cellSize` 2…64 px, default 8; monochrome ink dots on paper |
+| [`EffectCollection.halftone`](recipes/halftone.md) | `halftone` | `amount` 0…1, default 0; `cellSize` 2…64 px, default 8; monochrome ink dots on paper |
 
 ```kotlin
 import com.debanshu.shaderlab.shaderx.effect.impl.EffectCollection

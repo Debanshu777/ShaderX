@@ -1,21 +1,64 @@
 ---
-title: GPU shader effects for Compose Multiplatform
-description: Add GPU shader effects to Jetpack Compose and Compose Multiplatform with ShaderX. Start with Kotlin examples for Android, iOS, desktop, and WebAssembly.
+title: GPU shaders for Jetpack Compose and Compose Multiplatform
+description: Try ShaderX in the browser, install the Kotlin library, and apply wave distortion, ripples or halftone dots to Compose UI on Android, iOS, desktop and Wasm.
 ---
 
-# ShaderX: GPU shader effects for Compose Multiplatform
+# GPU shaders for Jetpack Compose and Compose Multiplatform { #shaderx-gpu-shader-effects-for-compose-multiplatform }
 
 ![ShaderX — a blue halftone flower, GPU shader effects for Kotlin and Compose Multiplatform](assets/shaderx-banner.webp){ .shaderx-banner width=1600 height=640 fetchpriority=high }
 
-ShaderX is a Kotlin Multiplatform library for applying GPU shader effects to Compose UI. Use the same Kotlin API for Android's AGSL backend and the Skia backend on iOS, JVM desktop, and WebAssembly.
+Animate text or images with `Modifier.shaderEffect(WaveEffect())`. ShaderX offers
+[19 built-in effects](effects.md) through the same Kotlin API on Android, iOS,
+JVM desktop and WebAssembly.
 
-Start with grayscale, blur, gradients, or pixelation, then write a custom AGSL/SkSL shader when you need a different effect.
+[Install ShaderX](getting-started.md){ .md-button .md-button--primary }
+[Try the browser demo](sampler/){ .md-button }
 
-[Get started](getting-started.md){ .md-button .md-button--primary }
-[Explore the effects](effects.md){ .md-button }
-[Try the playground](playground/){ .md-button }
+## Animate a title
+
+After adding ShaderX to your [Android app](getting-started.md#jetpack-compose)
+or [shared module](getting-started.md#compose-multiplatform), call `WaveTitle()`
+from a composable. The modifier animates the letters in place.
+
+```kotlin
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.debanshu.shaderlab.shaderx.compose.shaderEffect
+import com.debanshu.shaderlab.shaderx.effect.impl.WaveEffect
+
+@Composable
+fun WaveTitle() {
+    val wave = WaveEffect(amplitude = 3f)
+    BasicText(
+        text = "High tide",
+        style = TextStyle(fontSize = 32.sp),
+        modifier = Modifier
+            .shaderEffect(wave)
+            .padding(4.dp),
+    )
+}
+```
+
+The inner padding gives the letters room to move. On Android, Wave uses
+AGSL on API 33+ and leaves the text still on API 31–32.
+iOS, desktop and WebAssembly use Skia.
+
+## Effect recipes
+
+- [Wave distortion](recipes/wave-distortion.md) animates a landscape and respects reduced motion.
+- [Water ripples on a product photo](recipes/ripple-product-photo.md) keep the price and purchase controls legible.
+- [A halftone poster](recipes/halftone.md) turns a portrait into ink dots while preserving the typography.
 
 ## See ShaderX in action
+
+Open [Sampler](sampler/) to compare the original and filtered image or adjust wave
+playback. In the [ShaderLab playground](playground/), you can tune effects, edit
+shader source and change the order of filters.
 
 [![Current ShaderLab browser walkthrough: Gallery, Source and Pipeline](assets/demos/shader_lab_web_current.gif){ .shaderx-demo width=640 height=480 loading=lazy }](playground/)
 
